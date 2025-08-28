@@ -1,0 +1,479 @@
+
+body {
+  background-color: rgb(41, 39, 44) !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+* {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size:small !important;
+}
+
+
+
+.keret {
+  position: relative;
+  width: 70%;
+  height: 96%;
+
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  background-image: url(../img/Tiles087_1K-JPG_Color.jpg);
+  background-repeat: repeat;
+}
+
+/* Keretvonalak */
+.line {
+  position: absolute;
+  background: black;
+}
+
+.top {
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.bottom {
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+}
+
+.left {
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.right {
+  top: 12px;
+  bottom: 12px;
+  right: 0;
+  width: 3px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Saroknégyzetek */
+.corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgb(255, 255, 255);
+  background:rgb(255, 255, 255);
+  box-sizing: border-box;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 0 8px #0ff,
+    0 0 12px #0ff,
+    0 0 16px #0ff,
+    0 6px 12px rgba(0, 0, 0, 0.3); /* Eredeti árnyék  */
+
+  border-radius: 4px; /* Enyhén lekerekített sarkok kristályhatáshoz */
+
+  /* Animált ragyogás */
+  animation: crystal-glow 2s infinite ease-in-out;
+
+}
+@keyframes crystal-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(255, 255, 255, 0.87),
+      0 0 12px rgb(255, 255, 255),
+      0 0 16px rgb(255, 255, 255),
+      0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 16px rgb(255, 255, 255),
+      0 0 24px rgb(255, 255, 255),
+      0 0 32px rgb(255, 255, 255),
+      0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.bal-felso {
+  top: -12px;
+  left: -12px;
+  box-shadow: 0 6px 12px rgba(255, 255, 255, 0.87);
+}
+
+.jobb-felso {
+  top: -12px;
+  right: -12px;
+  box-shadow: 0 6px 12px rgb(255, 255, 255);
+}
+
+.bal-also {
+  bottom: -12px;
+  left: -12px;
+}
+
+.jobb-also {
+  bottom: -12px;
+  right: -12px;
+}
+
+.mainimg{
+  height: 820px;
+  padding-left: 10px;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  padding-right: 10px;
+
+}
+
+.mainimg2{
+  height: 700px;
+  padding-left: 10px;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  padding-right: 10px;
+
+}
+.maindiv{
+  padding: 10px;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+
+
+}
+
+.maindiv2{
+  padding-top: 70px;
+  padding-left: 20px;
+  display: flex;
+  justify-content: left;
+  align-items: left;
+
+}
+
+/* elsö oldal buttonja */
+.bottom-center-button {
+  position: absolute;
+  bottom: 14%;         /* távolság alulról */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;        /* hogy biztosan látszódjon */
+}
+.bottom-center-wrapper {
+  position: absolute;
+  bottom: 22%;          /* távolság a keret aljától */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;           /* térköz cím és gomb között */
+  text-align: center;
+  z-index: 1000;
+}
+
+/* Opcionális: címsor stílus finomhangolása */
+.bottom-title {
+  margin: 0;
+  font-size: 3rem !important;
+  color: #fff;           /* vagy bármi, ami illik a hátteredhez */
+  text-shadow: 4px 4px 8px rgba(0,0,0,0.7);
+}
+
+
+/* 1. A két oszlopos elrendezés */
+.flex-container {
+  display: flex;
+  gap: 2rem;              /* rés a két oszlop között */
+  align-items: flex-start;/* függőleges igazítás */
+  max-width: 1200px;      /* tetszőleges max szélesség */
+  margin: 0 auto;         /* középre */
+  padding: 2rem;
+}
+
+/* 2. Egyenlő szélesség mindkét oszlopnak */
+.image-container,
+.forms-container {
+  flex: 1;                /* mindkettő egyforma szélesség */
+}
+
+/* 3. Kép alakítása */
+.image-container .mainimg2 {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  padding-bottom: 2rem;
+}
+
+/* 4. Egy kis finomhangolás a formoknak */
+.forms-container section {
+  background:  rgba(138, 138, 138, 0.425); /* áttetsző fehér háttér, ha kell */
+  padding: 3rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+.forms-container h2 {
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 5. Mobilon egymás alá törik */
+@media (max-width: 768px) {
+  .flex-container {
+    flex-direction: column;
+  }
+  .forms-container {
+    margin-top: 0.5rem;
+  }
+}
+
+.cim {
+  text-align: center;
+  margin-bottom: 20px;
+  color: white;
+  padding-top: 20px;
+}
+
+.nev-container {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.nev-container input {
+  padding: 8px;
+  font-size: 14px;
+  width: 50%;
+}
+
+.karakterek {
+  display: flex;
+  justify-content: space-around;
+  gap: 2rem;
+}
+
+.karakter {
+  text-align: center;
+  color:white;
+}
+
+/* Alap képstílus: átlátszó keret, hogy a váltás animálható legyen */
+.karakter label img {
+  display: block;
+  width: 150px;
+  height: auto;
+  border: 4px solid transparent;
+  border-radius: 4px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+/* Ha be van jelölve a gomb, a kép kapja a glow-keretet */
+.karakter input:checked + label img {
+  border-color: #0ff;
+  box-shadow:
+    0 0 8px rgba(0,255,255,0.8),
+    0 0 16px rgba(0,255,255,0.6);
+}
+
+/* A kép marad ugyanúgy */
+.karakter img {
+  width: 37% !important;
+  height: auto;
+  display: block;
+  margin-bottom: 8px;
+  text-align: center;
+  margin: auto;
+}
+
+/* A gomb is lehet ugyanaz, amit eddig használtál */
+.karakter button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-family: inherit;
+}
+
+#knight{
+  width: 43% !important;
+}
+
+.bevezeto{
+  text-align: center;
+  color: white;
+  padding: 25px;
+}
+.bevezeto-title{
+  color: white;
+  font-size: 3rem !important;
+}
+.szabaly{
+  text-align: center;
+  color: white;
+  padding: 25px;
+  padding-top: 25px;
+}
+.szabaly-title{
+  color: white;
+  font-size: 2rem !important;
+}
+/* ─── BELSŐ GRID ELRENDEZÉS ─── */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 1rem;
+  height: 900px;
+  padding: 0.5rem;
+}
+
+/* BAL PANEL három sorban */
+.left-panel {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* 1) Statok 2×2 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  padding-bottom: 15%;
+}
+.stats-grid .stat1 {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+.stats-grid .stat2 {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+.stats-grid .stat3 {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+.stats-grid .stat4 {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+.stats-grid .stat1 img {
+  width: 45px;
+  margin-right: 0.5rem;
+}
+.stats-grid .stat2 img {
+  width: 50px;
+  margin-right: 0.5rem;
+}
+.stats-grid .stat3 img {
+  width: 75px;
+  margin-right: 0.5rem;
+}
+.stats-grid .stat4 img {
+  width: 50px;
+  margin-right: 0.5rem;
+}
+
+/* 2) Tárhely 4 mező */
+.tarhely-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.tarhely-grid .slot1 {
+  aspect-ratio: 1;
+  border: 2px solid #000;
+  background: rgba(0,0,0,0.2);
+}
+.tarhely-grid .slot2 {
+  aspect-ratio: 1;
+  border: 2px solid #000;
+  background: rgba(0,0,0,0.2);
+}
+.tarhely-grid .slot3 {
+  aspect-ratio: 1;
+  border: 2px solid #000;
+  background: rgba(0,0,0,0.2);
+}
+.tarhely-grid .slot4 {
+  aspect-ratio: 1;
+  border: 2px solid #000;
+  background: rgba(0,0,0,0.2);
+}
+
+/* 3) Karakter + kocka */
+.bottom-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  padding-top: 4rem;
+}
+.char-img {
+  max-width: 170px;
+  height: auto;
+}
+
+/* Dobókocka stílusa és animációja */
+.dice-wrap img {
+  width: 70px;
+  transition: transform 0.5s;
+}
+.dice-wrap img.roll {
+  transform: rotate(360deg);
+}
+
+#total {
+  color: white;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* JOBB PANEL */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0,0,0,0.7);
+  padding: 1rem;
+  justify-content: center;
+  align-items: center;
+
+}
+.text-header {
+  color: white;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 1rem;
+  display: inline-block;
+  background: url(../img/textbox1.jpg);
+  width: 90%;
+}
+.jatekter {
+  flex: 1;
+  padding: 0.5rem;
+  color: white;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  text-align: center;
+
+}
+.jatekter img{
+  height: 770px;
+
+
+}
+
+
